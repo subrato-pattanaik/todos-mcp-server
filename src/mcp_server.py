@@ -1,33 +1,22 @@
+"""Todos MCP server"""
+
 from fastmcp import FastMCP
-import uuid
+from tools.todos.todos import register_todos_tools
 
-mcp = FastMCP("todos-mcp-server")
+mcp = FastMCP(
+    name="todos-mcp-server",
+    instructions="This is a MCP server for managing todos",
+    version="0.1.0",
+    auth=None,
+    middleware=None,
+    providers=None,
+    transforms=None,
+)
 
+register_todos_tools(mcp)
 
-@mcp.tool
-def get_todos():
-    return [
-        {"id": 1, "title": "Buy groceries", "completed": False},
-        {"id": 2, "title": "Finish report", "completed": True},
-    ]
-
-
-@mcp.tool
-def add_todo(title: str):
-    todo_id = str(uuid.uuid4())
-    return {"success": True, "id": todo_id, "title": title, "completed": False}
-
-
-@mcp.tool
-def update_todo(id: int, title: str, completed: bool):
-    return {"id": id, "title": title, "completed": completed}
-
-
-@mcp.tool
-def delete_todo(id: int):
-    return {"id": id}
-
-
+# this will run if we use "uv run python src/mcp_server.py"
+# In that case FastMCP loads the module, takes the mcp object, and runs the server itself. Code under __main__ never runs.
 if __name__ == "__main__":
-    print("Running MCP server on stdio transport...")
-    mcp.run(transport="stdio")
+    print("Running MCP server on sse transport...")
+    mcp.run(transport="http")
