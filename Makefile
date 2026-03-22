@@ -4,10 +4,10 @@ install:
 	uv sync
 
 dev:
-	uv run fastmcp run src/mcp_server.py:mcp --transport http --reload
+	uv run fastmcp run src/mcp_server.py:mcp --transport http --port 8080 --reload
 
 start:
-	uv run fastmcp run src/mcp_server.py:mcp --transport http
+	uv run fastmcp run src/mcp_server.py:mcp --transport http --port 8080
 
 format:
 	uv run ruff format src/ tests/

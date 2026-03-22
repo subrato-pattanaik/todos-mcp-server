@@ -12,7 +12,7 @@ def register_todos_tools(mcp: FastMCP) -> None:
     @mcp.tool
     async def get_todos() -> list[dict]:
         """Get all todos"""
-        todos = await safe_request("GET", f"{TODOS_SERVER_API_URL}/todos")
+        todos = await safe_request("GET", f"{TODOS_SERVER_API_URL}/todos/")
         return todos
 
     @mcp.tool
